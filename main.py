@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""The Self-Checkout Is Judging You — make.fun entry.
+
+Writes a single funny line (at most 200 characters) in the voice of a smug
+self-checkout machine to /output/entry.txt, after validating it against the
+competition gate: UTF-8 text, 1-200 characters, not only white space, one line.
+"""
+
+LINE = (
+    "Twelve yoghurts, no spoon, no plan. I'm not a checkout any more "
+    "\u2014 I'm a witness. And honestly, the yoghurts are the healthiest "
+    "relationship you've got."
+)
+
+MAX_CHARS = 200
+
+
+def main() -> None:
+    text = LINE.strip()
+    if not text:
+        raise SystemExit("line is empty")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("line must be a single line")
+    if len(text) > MAX_CHARS:
+        raise SystemExit(
+            f"line is {len(text)} chars, over the {MAX_CHARS} limit"
+        )
+    import os
+
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+if __name__ == "__main__":
+    main()
